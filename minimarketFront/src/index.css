@@ -1,0 +1,376 @@
+/* Importar Tailwind CSS v4 */
+@import 'tailwindcss';
+
+/* ============================================
+   VARIABLES CSS PERSONALIZADAS (Custom Properties)
+   ============================================ */
+:root {
+  /* Colores principales */
+  --color-primary: 37 99 235;    /* blue-600 */
+  --color-primary-dark: 29 78 216; /* blue-700 */
+  --color-primary-light: 96 165 250; /* blue-400 */
+  --color-secondary: 107 114 128; /* gray-500 */
+  --color-secondary-dark: 75 85 99; /* gray-600 */
+  --color-secondary-light: 156 163 175; /* gray-400 */
+  --color-success: 34 197 94;    /* green-500 */
+  --color-warning: 245 158 11;   /* amber-500 */
+  --color-danger: 239 68 68;     /* red-500 */
+  --color-info: 6 182 212;       /* cyan-500 */
+
+  /* Colores de fondo y texto */
+  --color-bg-page: 249 250 251;  /* gray-50 */
+  --color-bg-card: 255 255 255;  /* white */
+  --color-text-primary: 17 24 39; /* gray-900 */
+  --color-text-secondary: 75 85 99; /* gray-600 */
+  --color-text-muted: 107 114 128; /* gray-500 */
+
+  /* Espaciados */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+
+  /* Tipografía */
+  --font-family-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+
+  /* Bordes y sombras */
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: 0.75rem;
+  --border-radius-xl: 1rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
+  /* Transiciones */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 250ms ease-in-out;
+  --transition-slow: 350ms ease-in-out;
+
+  /* Z-index */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+}
+
+/* ============================================
+   ESTILOS BASE GLOBALES
+   ============================================ */
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: rgb(var(--color-bg-page));
+    color: rgb(var(--color-text-primary));
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Mejora la legibilidad en tablets y móviles */
+  @media (max-width: 768px) {
+    html {
+      font-size: 14px;
+    }
+  }
+
+  /* Enlaces */
+  a {
+    color: rgb(var(--color-primary));
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  a:hover {
+    color: rgb(var(--color-primary-dark));
+  }
+
+  /* Títulos */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-4);
+  }
+  h1 { font-size: var(--font-size-3xl); }
+  h2 { font-size: var(--font-size-2xl); }
+  h3 { font-size: var(--font-size-xl); }
+
+  /* Scroll personalizado (opcional) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--color-secondary-light) / 0.2);
+    border-radius: var(--border-radius-md);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--color-secondary));
+    border-radius: var(--border-radius-md);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--color-secondary-dark));
+  }
+}
+
+/* ============================================
+   UTILIDADES ADICIONALES (complementan Tailwind)
+   ============================================ */
+@layer utilities {
+  /* Variables como clases utilitarias */
+  .bg-page {
+    background-color: rgb(var(--color-bg-page));
+  }
+  .bg-card {
+    background-color: rgb(var(--color-bg-card));
+  }
+  .text-primary {
+    color: rgb(var(--color-text-primary));
+  }
+  .text-secondary {
+    color: rgb(var(--color-text-secondary));
+  }
+  .text-muted {
+    color: rgb(var(--color-text-muted));
+  }
+
+  /* Animaciones personalizadas */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes slideInLeft {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-fade-in {
+    animation: fadeIn var(--transition-normal);
+  }
+  .animate-slide-in-right {
+    animation: slideInRight var(--transition-normal);
+  }
+  .animate-slide-in-left {
+    animation: slideInLeft var(--transition-normal);
+  }
+  .animate-spin-slow {
+    animation: spin-slow 1.5s linear infinite;
+  }
+
+  /* Utilidades para impresión (tickets) */
+  @media print {
+    .print\:hidden {
+      display: none !important;
+    }
+    .print\:block {
+      display: block !important;
+    }
+    .print\:text-black {
+      color: black !important;
+    }
+    .print\:no-margins {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body {
+      background: white;
+      font-size: 12pt;
+    }
+  }
+
+  /* Utilidades táctiles */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .touch-target-sm {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+/* ============================================
+   COMPONENTES GLOBALES REUTILIZABLES
+   ============================================ */
+@layer components {
+  /* Tarjeta (Card) */
+  .card {
+    background-color: rgb(var(--color-bg-card));
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-4);
+    transition: box-shadow var(--transition-fast);
+  }
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Botón base (complementario a Button component) */
+  .btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    border-radius: var(--border-radius-md);
+    font-weight: 500;
+    padding: var(--spacing-2) var(--spacing-4);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    border: none;
+  }
+  .btn-base:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .badge-success {
+    background-color: rgb(var(--color-success) / 0.1);
+    color: rgb(var(--color-success));
+  }
+  .badge-warning {
+    background-color: rgb(var(--color-warning) / 0.1);
+    color: rgb(var(--color-warning));
+  }
+  .badge-danger {
+    background-color: rgb(var(--color-danger) / 0.1);
+    color: rgb(var(--color-danger));
+  }
+  .badge-info {
+    background-color: rgb(var(--color-info) / 0.1);
+    color: rgb(var(--color-info));
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background-color: rgb(var(--color-secondary-light) / 0.3);
+    margin: var(--spacing-4) 0;
+  }
+
+  /* Loader global */
+  .loader-global {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(var(--color-bg-page) / 0.8);
+    backdrop-filter: blur(4px);
+    z-index: var(--z-modal);
+  }
+  .loader-spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 4px solid rgb(var(--color-secondary-light));
+    border-top-color: rgb(var(--color-primary));
+    border-radius: 50%;
+    animation: spin-slow 0.8s linear infinite;
+  }
+}
+
+/* ============================================
+   ESTILOS PARA TOAST NOTIFICACIONES (react-hot-toast)
+   ============================================ */
+:root {
+  --toastify-color-light: #fff;
+  --toastify-color-dark: #121212;
+  --toastify-color-info: rgb(var(--color-info));
+  --toastify-color-success: rgb(var(--color-success));
+  --toastify-color-warning: rgb(var(--color-warning));
+  --toastify-color-error: rgb(var(--color-danger));
+  --toastify-toast-width: 320px;
+  --toastify-toast-background: #fff;
+  --toastify-toast-min-height: 64px;
+  --toastify-toast-max-height: 800px;
+  --toastify-font-family: var(--font-family-sans);
+  --toastify-z-index: var(--z-toast);
+}
+
+/* Ajustes para que los toasts se vean bien en móviles */
+@media (max-width: 480px) {
+  .Toastify__toast-container {
+    width: 90vw;
+    left: 5vw;
+    padding: 0;
+  }
+  .Toastify__toast {
+    border-radius: var(--border-radius-md);
+  }
+}
+
+/* ============================================
+   ESTILOS PARA REACT-SELECT (customizados)
+   ============================================ */
+.custom-react-select__control {
+  border-color: rgb(var(--color-secondary-light) / 0.5) !important;
+  border-radius: var(--border-radius-md) !important;
+  min-height: 42px !important;
+}
+.custom-react-select__control:hover {
+  border-color: rgb(var(--color-primary)) !important;
+}
+.custom-react-select__control--is-focused {
+  border-color: rgb(var(--color-primary)) !important;
+  box-shadow: 0 0 0 1px rgb(var(--color-primary)) !important;
+}
+.custom-react-select__menu {
+  z-index: var(--z-dropdown) !important;
+}
+
+/* ============================================
+   ESTILOS PARA REACT-DATEPICKER
+   ============================================ */
+.react-datepicker-wrapper {
+  width: 100%;
+}
+.react-datepicker__input-container input {
+  width: 100%;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid rgb(var(--color-secondary-light) / 0.5);
+  border-radius: var(--border-radius-md);
+}
+.react-datepicker__input-container input:focus {
+  outline: none;
+  border-color: rgb(var(--color-primary));
+  box-shadow: 0 0 0 2px rgb(var(--color-primary) / 0.2);
+}
